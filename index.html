@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Charges Analysis Dashboard</title>
+    <meta name="description" content="A dashboard visualizing medical insurance charges analysis">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Medical Charges Insights</h1>
+                <p>Interactive analysis of insurance costs</p>
+            </div>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="card kpi-card" id="kpi-patients">
+                <h3>Total Patients</h3>
+                <div class="value">0</div>
+            </div>
+            <div class="card kpi-card" id="kpi-avg-charge">
+                <h3>Average Charge</h3>
+                <div class="value">$0</div>
+            </div>
+            <div class="card kpi-card" id="kpi-smokers">
+                <h3>Smokers</h3>
+                <div class="value">0%</div>
+            </div>
+            <div class="card kpi-card" id="kpi-avg-bmi">
+                <h3>Avg BMI</h3>
+                <div class="value">0</div>
+            </div>
+        </section>
+
+        <section class="charts-grid upper-grid">
+            <div class="card chart-card large" id="scatter-container">
+                <h2>BMI vs. Charges (Smoker Impact)</h2>
+                <div id="scatter-plot"></div>
+                <div class="legend" id="scatter-legend"></div>
+            </div>
+            <div class="card chart-card" id="region-container">
+                <h2>Charges by Region</h2>
+                <div class="controls">
+                    <button class="active" data-view="total">Total</button>
+                    <button data-view="average">Average</button>
+                </div>
+                <div id="region-chart"></div>
+            </div>
+        </section>
+
+        <section class="charts-grid lower-grid">
+            <div class="card chart-card" id="age-container">
+                <h2>Age Distribution</h2>
+                <div id="age-chart"></div>
+            </div>
+            <div class="card chart-card" id="sex-container">
+                <h2>Charges by Sex</h2>
+                <div id="sex-chart"></div>
+            </div>
+            <div class="card chart-card" id="smoker-container">
+                <h2>Smoker vs Non-Smoker Costs</h2>
+                <div id="smoker-chart"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
